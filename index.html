@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GM AUTO — Chevrolet Uzbekistan Avtomobillari Internet-Do‘koni</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="#"><i class="fa-solid fa-car-side"></i> GM <span>AUTO</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Bosh sahifa</a></li>
+                <li><a href="#catalog">Barcha avtomobillar</a></li>
+                <li><a href="#catalog" onclick="filterByCategory('Sedan')">Sedan</a></li>
+                <li><a href="#catalog" onclick="filterByCategory('Crossover')">Crossover</a></li>
+                <li><a href="#catalog" onclick="filterByCategory('SUV')">SUV</a></li>
+                <li><a href="#about">Biz haqimizda</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-toggle-btn" title="Qidiruv"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="icon-btn" id="cart-btn" title="Savatcha">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </button>
+                <button class="icon-btn" id="theme-toggle" title="Tun/Kun rejimi"><i class="fa-solid fa-moon"></i></button>
+                <button class="btn-primary" id="login-open-btn">Kirish</button>
+                <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </nav>
+        <div class="search-bar-container container" id="search-container">
+            <input type="text" id="main-search" placeholder="Chevrolet modelini qidiring (masalan: Cobalt, Tracker)...">
+        </div>
+    </header>
+
+    <!-- HERO CAROUSEL -->
+    <section class="hero-carousel">
+        <div class="carousel-container" id="carousel"></div>
+        <button class="carousel-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="carousel-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+    </section>
+
+    <!-- FILTRLAR -->
+    <section class="filter-section container">
+        <div class="filter-wrapper">
+            <div class="filter-group">
+                <label>Kategoriya:</label>
+                <select id="filter-category">
+                    <option value="all">Barchasi</option>
+                    <option value="Sedan">Sedan</option>
+                    <option value="Crossover">Crossover</option>
+                    <option value="SUV">SUV</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Model:</label>
+                <select id="filter-model">
+                    <option value="all">Barcha modellar</option>
+                    <option value="Cobalt">Cobalt</option>
+                    <option value="Onix">Onix</option>
+                    <option value="Tracker">Tracker</option>
+                    <option value="Malibu XL">Malibu XL</option>
+                    <option value="Captiva">Captiva</option>
+                    <option value="Tahoe">Tahoe</option>
+                    <option value="Equinox">Equinox</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Saralash:</label>
+                <select id="filter-sort">
+                    <option value="default">Odatiy</option>
+                    <option value="low-high">Arzonidan qimmatiga</option>
+                    <option value="high-low">Qimmatidan arzoniga</option>
+                </select>
+            </div>
+            <button class="btn-outline" id="reset-filters">Filtrni tozalash</button>
+        </div>
+    </section>
+
+    <!-- KATALOG -->
+    <main class="container" id="catalog">
+        <div class="section-title">
+            <h2>Chevrolet Avtomobillari Katalogi</h2>
+            <p>O'zbekiston bozoridagi barcha rasmiy modellar va komplektatsiyalar</p>
+        </div>
+        <div class="cars-grid" id="cars-grid"></div>
+    </main>
+
+    <!-- AFZALLIKLAR -->
+    <section class="about-section container" id="about">
+        <div class="section-title">
+            <h2>Nima uchun GM AUTO?</h2>
+            <p>Rasmiy dilerlik va ishonchli xizmat</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Rasmiy Kafolat</h3>
+                <p>Zavoddan bevosita rasmiy kafolat va servis xizmati.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Tezkor Yetkazish</h3>
+                <p>Avtomobilingizni qisqa muddatda qabul qiling.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-handshake"></i>
+                <h3>Qulay Kredit</h3>
+                <p>Jismoniy va yuridik shaxslar uchun eng qulay avtokreditlar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALOQA -->
+    <section class="contact-section container" id="contact">
+        <div class="section-title">
+            <h2>Biz bilan bog‘lanish</h2>
+            <p>Savollaringiz bormi? Mutaxassislarimiz yordam berishga tayyor.</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <p><i class="fa-solid fa-location-dot"></i> Toshkent shahar, Yunusobod tumani</p>
+                <p><i class="fa-solid fa-phone"></i> +998 78 141-77-77</p>
+                <p><i class="fa-solid fa-envelope"></i> info@gmauto.uz</p>
+            </div>
+            <form class="contact-form" id="contact-form">
+                <input type="text" placeholder="Ismingiz" required>
+                <input type="tel" placeholder="Telefon raqamingiz" required>
+                <textarea placeholder="Xabaringiz..." rows="4" required></textarea>
+                <button type="submit" class="btn-primary">Xabarni yuborish</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>GM AUTO</h3>
+                <p>O'zbekistondagi Chevrolet avtomobillarining rasmiy internet-do'koni.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tezkor havolalar</h4>
+                <ul>
+                    <li><a href="#catalog">Modellar</a></li>
+                    <li><a href="#about">Biz haqimizda</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ish vaqti</h4>
+                <p>Dushanba - Shanba: 09:00 - 19:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GM AUTO. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- SAVATCHA MODAL -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-cart">&times;</span>
+            <h2>Sizning savatchangiz</h2>
+            <div id="cart-items-container"></div>
+            <div class="cart-total">
+                <h3>Umumiy narx: <span id="cart-total-price">0</span> so'm</h3>
+                <button class="btn-primary" id="checkout-btn">Buyurtma berish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content auth-modal">
+            <span class="close-modal" id="close-login">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tab-login">Kirish</button>
+                <button class="tab-btn" id="tab-register">Ro'yxatdan o'tish</button>
+            </div>
+            <form id="login-form" class="auth-form">
+                <input type="email" placeholder="Email yoki Telefon" required>
+                <input type="password" placeholder="Parol" required>
+                <button type="submit" class="btn-primary">Kirish</button>
+            </form>
+            <form id="register-form" class="auth-form" style="display: none;">
+                <input type="text" placeholder="Ism" required>
+                <input type="text" placeholder="Familiya" required>
+                <input type="tel" placeholder="Telefon raqami" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Parol" required>
+                <button type="submit" class="btn-primary">Ro'yxatdan o'tish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BUYURTMA MODAL -->
+    <div class="modal" id="order-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-order">&times;</span>
+            <h2>Buyurtmani rasmiylashtirish</h2>
+            <form id="order-form" class="order-form">
+                <input type="text" id="order-name" placeholder="Ism va Familiya" required>
+                <input type="tel" id="order-phone" placeholder="Telefon raqami (+998 ...)" required>
+                <input type="text" id="order-car" placeholder="Tanlangan avtomobil" readonly>
+                <input type="text" id="order-price" placeholder="Narxi" readonly>
+                <textarea id="order-comment" placeholder="Izoh yoki manzil..." rows="3"></textarea>
+                <button type="submit" class="btn-primary">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
